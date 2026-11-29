@@ -1,9 +1,8 @@
 package BT_TH;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import edu.princeton.cs.algs4.In;
+
+import java.util.*;
 
 public class Dijkstra_Shortest_Reach_2 {
     public static List<Integer> shortestReach(int n, List<List<Integer>> edges, int s) {
@@ -15,7 +14,11 @@ public class Dijkstra_Shortest_Reach_2 {
         map1.put(s, true);
 
         Map<Integer, Boolean> map2 = new HashMap<>();
-        int[][] weight = new int[n+1][n+1];
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+
+
+        List<List<int[]>> weight= new ArrayList<>();
+        weight.add(new ArrayList<>()); // them vao de du n + 1
 
         // 1. Khoi tao
         for (int i = 1; i < n + 1; i++){
@@ -25,32 +28,22 @@ public class Dijkstra_Shortest_Reach_2 {
             if (i != s){
                 map2.put(i, true);
             }
+            weight.add(new ArrayList<>());
         }
 
         for (int i = 0; i < edges.size(); i++){
-            for (int j = 0; j < 3; j++){
-                int start = edges.get(i).get(0);
-                int end = edges.get(i).get(1);
-                int val = edges.get(i).get(2);
+            int start = edges.get(i).get(0);
+            int end = edges.get(i).get(1);
+            int val = edges.get(i).get(2);
 
-                if (start == s){
-                    D[end] = Math.min(D[end], val);
-                } else if (end == s){
-                    D[start] = Math.min(D[start], val);
-                }
-
-                if (weight[start][end] == 0){
-                    weight[start][end] = val;
-                } else {
-                    weight[start][end] = Math.min(weight[start][end], val);
-                }
-
-                if (weight[end][start] == 0){
-                    weight[end][start] = val;
-                } else {
-                    weight[end][start] = Math.min(weight[end][start], val);
-                }
+            if (start == s){
+                D[end] = Math.min(D[end], val);
+            } else if (end == s){
+                D[start] = Math.min(D[start], val);
             }
+
+            weight.get(start).add(new int[]{end, val}); // them vao mang mot mang gom 2 phan tu
+            weight.get(end).add(new int[]{start, val});
         }
 
         while (!map2.isEmpty()){
@@ -66,15 +59,21 @@ public class Dijkstra_Shortest_Reach_2 {
                 }
             }
 
+            if (ind_min == -1)
+                break;
+
             // Them be nhat vao map1
             map1.put(ind_min, true);
             map2.remove(ind_min);
 
             // Cap nhat nhan
-            for (int i = 1; i < n + 1; i++){
-                if (D[i] > D[ind_min] + weight[ind_min][i]){
-                    D[i] = D[ind_min] + weight[ind_min][i];
-                    P[i] = ind_min;
+            for (int i = 0; i < weight.get(ind_min).size(); i++){
+                int end = weight.get(ind_min).get(i)[0];
+                int val = weight.get(ind_min).get(i)[1];
+
+                if (D[end] > D[ind_min] + val){
+                    D[end] = D[ind_min] + val;
+                    P[end] = ind_min;
                 }
             }
         }
