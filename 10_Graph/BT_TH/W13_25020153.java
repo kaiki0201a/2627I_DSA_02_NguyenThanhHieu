@@ -2,7 +2,7 @@ package BT_TH;
 // DFS algorithm in Java
 
 import java.util.*;
-public class DFS {
+public class W13_25020153 {
     public static void check(List<List<Integer>> matrix, int i, int j, int[] arr){
         if (i < 0 || i >= matrix.size()
             || j < 0 || j >= matrix.get(0).size()
