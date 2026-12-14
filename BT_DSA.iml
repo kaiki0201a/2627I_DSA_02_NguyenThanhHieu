@@ -15,6 +15,7 @@
       <sourceFolder url="file://$MODULE_DIR$/9_HashTable" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/10_Graph_DFS_BFS" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/11_Graph_Topo_Cycle" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/12_MinimumSpanningTree" isTestSource="false" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
